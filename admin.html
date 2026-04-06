@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verwaltung | Softeis in Trinum</title>
+  <meta name="theme-color" content="#992572">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-page">
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-topbar">
+        <p class="eyebrow">Softeis wie Früher</p>
+        <label class="theme-switch" for="themeToggle">
+          <span class="theme-switch-label">Purpur Modus</span>
+          <input type="checkbox" id="themeToggle" class="theme-switch-input" aria-label="Purpur Modus umschalten">
+          <span class="theme-switch-track" aria-hidden="true">
+            <span class="theme-switch-thumb"></span>
+          </span>
+        </label>
+      </div>
+      <h1 class="hero-title">Verwaltung</h1>
+      <p class="hero-copy">Sorten, Öffnungsstatus und geplanter Wechsel für die Softeismaschine.</p>
+      <a class="map-link" href="index.html">Zurück zur Startseite</a>
+    </header>
+
+    <main class="layout admin-layout">
+      <section class="card admin admin-standalone is-open" id="adminSection" aria-labelledby="adminHeading">
+        <div class="card-head">
+          <p class="section-kicker">Admin</p>
+          <h2 id="adminHeading">Geschützte Verwaltung</h2>
+          <p class="section-copy">Anmeldung und tägliche Pflege der Softeissorten.</p>
+        </div>
+
+        <div class="admin-status-row">
+          <p id="adminStatus" class="admin-status">Nicht angemeldet</p>
+          <button type="button" class="ghost-button" id="logoutButton" hidden>Abmelden</button>
+        </div>
+
+        <div id="authPanel">
+          <form id="authForm" class="admin-form">
+            <label>
+              Admin-E-Mail
+              <input id="emailInput" name="email" type="email" autocomplete="username" required>
+            </label>
+            <label>
+              Passwort
+              <input id="passwordInput" name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <div class="form-actions">
+              <button type="submit">Einloggen</button>
+            </div>
+          </form>
+          <p id="authMessage" class="save-message" aria-live="polite"></p>
+        </div>
+
+        <div id="adminPanel" hidden>
+          <form id="flavorForm" class="admin-form">
+            <label>
+              Datum
+              <input id="dateInput" name="date" type="date" required>
+            </label>
+
+            <div class="selection-grid flavor-selection-grid">
+              <label>
+                Sorte 1
+                <select id="flavorOneSelect" name="flavorOne" required></select>
+              </label>
+              <label>
+                Sorte 2
+                <select id="flavorTwoSelect" name="flavorTwo" required></select>
+              </label>
+            </div>
+
+            <fieldset class="status-fieldset">
+              <legend>Status der Softeismaschine</legend>
+              <label class="status-option">
+                <input type="radio" name="machineStatus" value="open" checked>
+                <span>Geöffnet</span>
+              </label>
+              <label class="status-option">
+                <input type="radio" name="machineStatus" value="closed">
+                <span>Geschlossen</span>
+              </label>
+            </fieldset>
+
+            <div class="selection-grid change-selection-grid">
+              <label>
+                Wechsel zu Sorte 1
+                <select id="changeFlavorOneSelect" name="changeFlavorOne">
+                  <option value="">Keine Auswahl</option>
+                </select>
+              </label>
+              <label>
+                Wechsel zu Sorte 2
+                <select id="changeFlavorTwoSelect" name="changeFlavorTwo">
+                  <option value="">Keine Auswahl</option>
+                </select>
+              </label>
+              <label>
+                Wechsel ungefähr am
+                <input id="changeDateInput" name="changeDate" type="date">
+              </label>
+            </div>
+
+            <div class="mix-preview" id="mixPreview"></div>
+
+            <div class="form-actions">
+              <button type="submit">Tag speichern</button>
+              <button type="button" class="ghost-button" id="resetTodayButton">Auf heute setzen</button>
+            </div>
+          </form>
+
+          <p id="saveMessage" class="save-message" aria-live="polite"></p>
+
+          <div class="schedule-head">
+            <h3>Gespeicherte Tage</h3>
+            <button type="button" class="ghost-button" id="clearAllButton">Alle Einträge löschen</button>
+          </div>
+          <div id="scheduleList" class="schedule-list"></div>
+
+          <div class="schedule-head flavor-catalog-head">
+            <h3>Sortenübersicht</h3>
+          </div>
+          <div id="flavorCatalog" class="catalog-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

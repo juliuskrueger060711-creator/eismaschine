@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eismaschine</title>
+  <meta name="theme-color" content="#992572">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero reveal reveal-1">
+      <div class="hero-topbar">
+        <p class="eyebrow">Softeis wie Früher</p>
+        <label class="theme-switch" for="themeToggle">
+          <span class="theme-switch-label">Purpur Modus</span>
+          <input type="checkbox" id="themeToggle" class="theme-switch-input" aria-label="Purpur Modus umschalten">
+          <span class="theme-switch-track" aria-hidden="true">
+            <span class="theme-switch-thumb"></span>
+          </span>
+        </label>
+      </div>
+      <h1 class="hero-title">Softeis in Trinum</h1>
+      <p class="hero-copy">
+        Selbstbedienung, wechselnde Sorten und jeden Tag ein klarer Blick auf das aktuelle Angebot.
+      </p>
+      <div class="date-chip" id="todayLabel"></div>
+    </header>
+
+    <main class="layout">
+      <section class="card spotlight reveal reveal-2" aria-labelledby="availableHeading">
+        <div class="card-head">
+          <p class="section-kicker">Heute verfügbar</p>
+          <h2 id="availableHeading">Heutiges Softeis</h2>
+          <p class="section-copy focus-copy">
+            Schnell sehen, was die Maschine heute bietet.
+          </p>
+        </div>
+        <div class="machine-status" id="machineStatus"></div>
+        <div class="change-status" id="changeStatus" hidden></div>
+        <div id="todayContent" class="today-content"></div>
+      </section>
+
+    </main>
+
+    <section class="card location-card reveal reveal-3" aria-labelledby="locationHeading">
+      <div class="card-head">
+        <p class="section-kicker">Standort</p>
+        <h2 id="locationHeading">Hier steht die Softeismaschine</h2>
+        <p class="section-copy focus-copy">Osternienburgerland Trinum, Am Winkel 11</p>
+      </div>
+      <div class="map-shell">
+        <iframe
+          title="Standort der Softeismaschine in Trinum"
+          src="https://www.google.com/maps?q=Osternienburgerland%20Trinum%20Am%20Winkel%2011&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a
+        class="map-link"
+        href="https://www.google.com/maps/search/?api=1&query=Osternienburgerland%20Trinum%20Am%20Winkel%2011"
+        target="_blank"
+        rel="noreferrer"
+      >
+        In Google Maps öffnen
+      </a>
+    </section>
+
+    <footer class="page-footer">
+      <div class="footer-links">
+        <a class="footer-link" href="admin.html">Verwaltung</a>
+        <a class="footer-link" href="impressum.html">
+          Impressum
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

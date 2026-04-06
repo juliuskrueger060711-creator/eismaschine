@@ -1,0 +1,29 @@
+Eissorten:
+Vanille
+Vanillepudding
+Schoko
+Nougat
+Himbeere
+Erdbeere
+Waldmeister
+Kiwi
+Waldfrucht
+Blaubeere
+Banane
+Joghurt
+Zitrone
+Pink Grapefruit
+Kirsche
+Blutorange-Tropic
+Mango
+Birne
+Pfirsich-Aprikose
+Maracuja-Pfirsich
+Granatapfel
+Pistazie
+Popcorn
+Ananas
+Kokos
+Johannisbeere
+Holunderblüte
+Blue Marshmallow
